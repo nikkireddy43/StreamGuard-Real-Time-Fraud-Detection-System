@@ -2,7 +2,7 @@
 ## Workflow and Architecture
 Following figure illustrates the workflow and architecture of the whole pipeline:
 ![architecture](./src/architecture.png)
-
+ 
 For the set-up part, I first simulate 100 customers' information and stored in the [`customer.csv`](./src/customer.txt) file, and over 10K transaction records stored in the `transaction_training.csv` file. Then, call a Spark SQL job to retrieve those data and import them into a Cassandra database. Next, run a Spark ML job to read the data from Cassandra, train on those data and create the models (Preprocessing and Random Forest) to classify the transaction records are fraud or not. 
 
 After the models are saved to the file system, start a Spark Streaming job that would load the ML models and also consume credit card transactions from Kafka. Create a Kafka topic and produce transaction records from the `transaction_testing.csv` file as messages that would be consumed by the Spark Streaming job. And the streaming job would predict whether these transactions are fraud or not and then save them into the `fraud_transaction` and `non_fraud_transaction` tables separately based on the classification.
